@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+
+    <!-- LIST -->
+    <record id="view_bnr_currency_rate_list" model="ir.ui.view">
+        <field name="name">bnr.currency.rate.list</field>
+        <field name="model">res.currency.rate</field>
+        <field name="arch" type="xml">
+            <list string="Exchange Rates" default_order="name desc, currency_id">
+                <field name="name" string="Date" />
+                <field name="currency_id" />
+                <field name="company_id" groups="base.group_multi_company" optional="hide" />
+                <field name="bnr_average_rate" string="Average (RWF)" />
+                <field name="bnr_buying_rate" string="Buying" optional="show" />
+                <field name="bnr_selling_rate" string="Selling" optional="show" />
+                <field name="rate" string="Odoo Rate" digits="[16, 8]" optional="hide" />
+                <field name="source" widget="badge"
+                       decoration-info="source == 'bnr'" decoration-muted="source == 'manual'" />
+            </list>
+        </field>
+    </record>
+
+    <!-- FORM -->
+    <record id="view_bnr_currency_rate_form" model="ir.ui.view">
+        <field name="name">bnr.currency.rate.form</field>
+        <field name="model">res.currency.rate</field>
+        <field name="arch" type="xml">
+            <form string="Exchange Rate">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="currency_id" />
+                            <field name="name" string="Date" />
+                            <field name="company_id" groups="base.group_multi_company" />
+                            <field name="source" />
+                        </group>
+                        <group string="BNR figures">
+                            <field name="bnr_average_rate" />
+                            <field name="bnr_buying_rate" />
+                            <field name="bnr_selling_rate" />
+                            <field name="rate" string="Odoo Rate" digits="[16, 8]" />
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- GRAPH -->
+    <record id="view_bnr_currency_rate_graph" model="ir.ui.view">
+        <field name="name">bnr.currency.rate.graph</field>
+        <field name="model">res.currency.rate</field>
+        <field name="arch" type="xml">
+            <graph string="Rate trend" type="line">
+                <field name="name" interval="day" />
+                <field name="currency_id" />
+                <field name="bnr_average_rate" type="measure" />
+            </graph>
+        </field>
+    </record>
+
+    <!-- PIVOT -->
+    <record id="view_bnr_currency_rate_pivot" model="ir.ui.view">
+        <field name="name">bnr.currency.rate.pivot</field>
+        <field name="model">res.currency.rate</field>
+        <field name="arch" type="xml">
+            <pivot string="Rates">
+                <field name="currency_id" type="row" />
+                <field name="name" interval="month" type="col" />
+                <field name="bnr_average_rate" type="measure" />
+            </pivot>
+        </field>
+    </record>
+
+    <!-- SEARCH -->
+    <record id="view_bnr_currency_rate_search" model="ir.ui.view">
+        <field name="name">bnr.currency.rate.search</field>
+        <field name="model">res.currency.rate</field>
+        <field name="arch" type="xml">
+            <search string="Exchange Rates">
+                <field name="currency_id" />
+                <field name="name" string="Date" />
+                <filter name="from_bnr" string="From BNR" domain="[('source', '=', 'bnr')]" />
+                <filter name="manual" string="Manual" domain="[('source', '=', 'manual')]" />
+                <separator />
+                <filter name="this_year" string="This Year"
+                        domain="[('name', '&gt;=', time.strftime('%Y-01-01'))]" />
+                <group>
+                    <filter name="group_currency" string="Currency" context="{'group_by': 'currency_id'}" />
+                    <filter name="group_source" string="Source" context="{'group_by': 'source'}" />
+                    <filter name="group_month" string="Month" context="{'group_by': 'name:month'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ACTIONS -->
+    <record id="action_bnr_currency_rate" model="ir.actions.act_window">
+        <field name="name">Exchange Rates</field>
+        <field name="res_model">res.currency.rate</field>
+        <field name="view_mode">list,graph,pivot,form</field>
+        <field name="search_view_id" ref="view_bnr_currency_rate_search" />
+        <field name="context">{'search_default_group_currency': 1}</field>
+    </record>
+
+    <record id="action_bnr_dashboard" model="ir.actions.act_window">
+        <field name="name">Rate Dashboard</field>
+        <field name="res_model">res.currency.rate</field>
+        <field name="view_mode">graph,pivot,list</field>
+        <field name="search_view_id" ref="view_bnr_currency_rate_search" />
+        <field name="context">{'search_default_from_bnr': 1, 'search_default_this_year': 1}</field>
+    </record>
+
+    <record id="action_bnr_sync_now" model="ir.actions.server">
+        <field name="name">Sync BNR rates now</field>
+        <field name="model_id" ref="base.model_res_currency" />
+        <field name="state">code</field>
+        <field name="code">action = model.action_bnr_sync_rates()</field>
+    </record>
+
+</odoo>

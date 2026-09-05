@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+
+    <record id="res_config_settings_view_form_bnr" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.bnr</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app string="BNR Exchange Rate" name="bnr_odoo" logo="/base/static/img/country_flags/rw.png">
+                    <block title="National Bank of Rwanda" name="bnr_settings">
+                        <setting string="API base URL"
+                                 help="Root URL of the BNR Exchange Rate API.">
+                            <field name="bnr_base_url" placeholder="https://fxrates.bnr.rw" />
+                        </setting>
+                        <setting string="API key"
+                                 help="Key issued by BNR, sent as the 'x-api-key' header. Required.">
+                            <field name="bnr_api_key" password="True" />
+                        </setting>
+                        <setting string="Active currencies only"
+                                 help="Only fetch rates for currencies currently active in Odoo.">
+                            <field name="bnr_active_only" />
+                        </setting>
+                        <setting string="Daily sync time"
+                                 help="Time of day (24h; 6.5 = 06:30) the scheduled sync runs.">
+                            <field name="bnr_cron_hour" widget="float_time" />
+                        </setting>
+                        <setting string="Run now" help="Fetch all configured currencies immediately.">
+                            <button name="action_bnr_sync_now" type="object"
+                                    string="Sync now" class="btn-secondary" />
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_bnr_config_settings" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module': 'bnr_odoo'}</field>
+    </record>
+
+</odoo>

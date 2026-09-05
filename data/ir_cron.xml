@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!--
+        Scheduled job. `state = code` means the job body is a Python expression
+        evaluated with `model` bound to res.currency. The default run time is
+        06:00 tomorrow; Settings -> BNR Exchange Rate lets the user change it.
+    -->
+    <record id="ir_cron_bnr_sync" model="ir.cron">
+        <field name="name">BNR: Sync exchange rates</field>
+        <field name="model_id" ref="base.model_res_currency" />
+        <field name="state">code</field>
+        <field name="code">model._bnr_cron_sync()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="nextcall"
+               eval="(DateTime.now().replace(hour=6, minute=0, second=0, microsecond=0) + timedelta(days=1))" />
+        <field name="active" eval="True" />
+    </record>
+</odoo>
