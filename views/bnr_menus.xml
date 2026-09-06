@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+
+    <!-- Top-level app -->
+    <menuitem id="menu_bnr_root"
+              name="BNR Rates"
+              web_icon="BNR_Odoo,static/description/icon.png"
+              sequence="95" />
+
+    <!-- Dashboard (graph-first view) -->
+    <menuitem id="menu_bnr_dashboard"
+              name="Dashboard"
+              parent="menu_bnr_root"
+              action="action_bnr_dashboard"
+              sequence="10" />
+
+    <!-- All exchange-rate rows -->
+    <menuitem id="menu_bnr_rates"
+              name="Exchange Rates"
+              parent="menu_bnr_root"
+              action="action_bnr_currency_rate"
+              sequence="20" />
+
+    <!-- Currencies -->
+    <menuitem id="menu_bnr_currencies"
+              name="Currencies"
+              parent="menu_bnr_root"
+              action="action_bnr_currencies"
+              sequence="30" />
+
+    <!-- Configuration -->
+    <menuitem id="menu_bnr_config"
+              name="Configuration"
+              parent="menu_bnr_root"
+              sequence="90"
+              groups="base.group_system" />
+
+    <menuitem id="menu_bnr_config_settings"
+              name="Settings"
+              parent="menu_bnr_config"
+              action="action_bnr_config_settings"
+              sequence="10" />
+
+    <menuitem id="menu_bnr_config_cron"
+              name="Scheduled Sync"
+              parent="menu_bnr_config"
+              action="base.ir_cron_act"
+              sequence="20" />
+
+</odoo>

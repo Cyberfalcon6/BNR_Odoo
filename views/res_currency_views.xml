@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+
+    <!-- Add a "Sync BNR Rates" button to the currency form header. -->
+    <record id="view_currency_form_bnr" model="ir.ui.view">
+        <field name="name">res.currency.form.bnr</field>
+        <field name="model">res.currency</field>
+        <field name="inherit_id" ref="base.view_currency_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <header>
+                    <button name="action_bnr_sync_rates" type="object"
+                            string="Sync BNR Rate" class="btn-primary"
+                            help="Fetch the latest published rate for this currency from BNR." />
+                </header>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Currencies list, reachable from the BNR menu. -->
+    <record id="action_bnr_currencies" model="ir.actions.act_window">
+        <field name="name">Currencies</field>
+        <field name="res_model">res.currency</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+
+</odoo>
