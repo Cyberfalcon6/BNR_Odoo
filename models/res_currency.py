@@ -126,6 +126,7 @@ class ResCurrency(models.Model):
             known = latest.get(name)
             if known and known["date"] >= row_date:
                 continue
+            
             latest[name] = {
                 "date": row_date,
                 "buying": self._bnr_to_float(row.get("buying_rate")),
