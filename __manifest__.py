@@ -1,6 +1,6 @@
 {
     'name': 'BNR Exchange Rate',
-    'version': '19.0.1.0.0',
+    'version': '20.0.1.0.0',
     'category': 'Accounting/Accounting',
     'summary': 'Sync exchange rates from the National Bank of Rwanda (BNR)',
     'description': """

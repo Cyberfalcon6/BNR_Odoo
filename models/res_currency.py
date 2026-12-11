@@ -78,9 +78,9 @@ class ResCurrency(models.Model):
         """Read the module settings from ``ir.config_parameter``."""
         icp = self.env["ir.config_parameter"].sudo()
         return {
-            "base_url": (icp.get_param("bnr_odoo.base_url") or DEFAULT_BASE_URL).rstrip("/"),
-            "api_key": icp.get_param("bnr_odoo.api_key") or "",
-            "active_only": icp.get_param("bnr_odoo.active_only", "True") == "True",
+            "base_url": (icp.get_str("bnr_odoo.base_url") or DEFAULT_BASE_URL).rstrip("/"),
+            "api_key": icp.get_str("bnr_odoo.api_key") or "",
+            "active_only": icp.get_bool("bnr_odoo.active_only", True),
         }
 
     def _bnr_session(self, config):
